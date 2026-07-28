@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1B5E20">
+<title>AgriConnect NG</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--p:#1B5E20;--pl:#2E7D32;--pd:#0D3B12;--a:#F9A825;--bg:#F5F7F5;--c:#fff;--t:#1A1A1A;--m:#555;--b:#E0E0E0;--s:0 4px 12px rgba(0,0,0,.08);--r:12px}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+a{color:var(--p);cursor:pointer;text-decoration:none}.header{background:var(--pd);color:#fff;padding:.65rem 1rem;position:sticky;top:0;z-index:100}
+.hi{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.logo{font-weight:700;font-size:1.1rem;color:#fff;cursor:pointer}.logo span{color:var(--a)}
+.nav{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.nav a{color:rgba(255,255,255,.9);font-size:.76rem;font-weight:500;cursor:pointer;white-space:nowrap}
+.nav a:hover,.nav a.active{color:var(--a)}
+.btn{display:inline-block;padding:.48rem .95rem;border-radius:8px;font-weight:600;font-size:.85rem;border:none;cursor:pointer;text-align:center}
+.btn-p{background:var(--a);color:#1A1A1A}.btn-g{background:var(--pl);color:#fff}.btn-d{background:var(--pd);color:#fff}
+.btn-o{background:transparent;border:2px solid rgba(255,255,255,.7);color:#fff}.btn-sm{padding:.28rem .6rem;font-size:.76rem}.btn-b{width:100%}.btn-lg{padding:.65rem 1.3rem;font-size:.95rem}
+.mt{display:none;background:none;border:none;color:#fff;font-size:1.35rem;cursor:pointer}
+.ub{background:rgba(255,255,255,.15);padding:.18rem .55rem;border-radius:16px;font-size:.72rem}
+.hero{background:linear-gradient(135deg,var(--pd),var(--p),#388E3C);color:#fff;padding:2.6rem 1rem 3rem;text-align:center}
+.hero h1{font-size:clamp(1.4rem,4vw,2.3rem);font-weight:800;margin-bottom:.6rem}
+.hero p{opacity:.95;margin-bottom:1.3rem;max-width:500px;margin-left:auto;margin-right:auto}
+.hb{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.stats{background:#fff;padding:1.3rem 1rem;box-shadow:var(--s);margin:-1.3rem auto 0;border-radius:var(--r);max-width:880px;position:relative;z-index:5}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:.7rem;text-align:center}
+.sg h3{font-size:1.4rem;color:var(--p);font-weight:800}.sg p{font-size:.78rem;color:var(--m)}
+.sec{padding:2.3rem 1rem;max-width:1100px;margin:0 auto}
+.st{text-align:center;margin-bottom:1.6rem}.st h2{font-size:1.5rem;color:var(--pd)}.st p{color:var(--m)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.fc{background:var(--c);border-radius:var(--r);padding:1.2rem;box-shadow:var(--s);border:1px solid var(--b);cursor:pointer}
+.fc:hover{transform:translateY(-2px)}.fi{font-size:1.3rem;margin-bottom:.4rem}.fc h3{font-size:.95rem;color:var(--pd)}.fc p{font-size:.85rem;color:var(--m)}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem}
+.filters select,.filters input{padding:.4rem .65rem;border:1px solid var(--b);border-radius:8px;font-size:.84rem}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.pc{background:var(--c);border-radius:var(--r);overflow:hidden;box-shadow:var(--s);border:1px solid var(--b)}
+.pi{height:120px;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.pb{padding:.85rem}.pb h3{font-size:.95rem}.pm{font-size:.76rem;color:var(--m)}.pp{font-size:1rem;font-weight:700;color:var(--p);margin:.35rem 0}
+.form{background:var(--c);border-radius:var(--r);padding:1.4rem;box-shadow:var(--s);max-width:440px;margin:0 auto;border:1px solid var(--b)}
+.fgp{margin-bottom:.85rem}.fgp label{display:block;font-weight:600;margin-bottom:.22rem;font-size:.86rem}
+.fgp input,.fgp select,.fgp textarea{width:100%;padding:.5rem .75rem;border:1px solid var(--b);border-radius:8px;font-size:.88rem;font-family:inherit}
+.fgp textarea{min-height:75px}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.ac{background:var(--c);border-radius:var(--r);padding:1.1rem;box-shadow:var(--s);border-left:4px solid var(--p)}
+.ac.w{border-left-color:var(--a)}.ac h3{font-size:.95rem}.ac .d{font-size:.72rem;color:var(--m);margin:.25rem 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.1rem;text-align:center}
+.sn{width:38px;height:38px;background:var(--p);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto .5rem}
+.cta{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:2.3rem 1rem;text-align:center}
+.footer{background:#0D3B12;color:rgba(255,255,255,.85);padding:1.8rem 1rem .9rem}
+.fi2{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.2rem;margin-bottom:1.2rem}
+.footer h4{color:#fff;margin-bottom:.5rem;font-size:.9rem}.footer ul{list-style:none}.footer a{color:rgba(255,255,255,.75);font-size:.82rem;cursor:pointer}
+.fb{border-top:1px solid rgba(255,255,255,.15);padding-top:.9rem;text-align:center;font-size:.78rem;max-width:1100px;margin:0 auto}
+.page{display:none}.page.active{display:block}.hidden{display:none!important}.tc{text-align:center}.mt2{margin-top:1.3rem}
+.alert{padding:.7rem .95rem;border-radius:8px;margin-bottom:.9rem;font-size:.88rem}
+.as{background:#E8F5E9;color:#1B5E20;border:1px solid #A5D6A7}.ai{background:#E3F2FD;color:#0D47A1;border:1px solid #90CAF9}.ae{background:#FFEBEE;color:#C62828;border:1px solid #EF9A9A}
+.pt{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--s)}
+.pt th,.pt td{padding:.6rem .7rem;text-align:left;border-bottom:1px solid var(--b);font-size:.85rem}.pt th{background:var(--p);color:#fff}
+.badge{display:inline-block;padding:.1rem .4rem;border-radius:14px;font-size:.68rem;font-weight:600}
+.bu{background:#FFEBEE;color:#C62828}.bd{background:#E8F5E9;color:#2E7D32}.bs{background:#FFF8E1;color:#F9A825}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.1rem}
+.cc{background:#fff;border-radius:var(--r);padding:1.3rem;box-shadow:var(--s);text-align:center;border:1px solid var(--b)}
+.at{display:flex;gap:.35rem;margin-bottom:1.1rem}
+.at button{flex:1;padding:.5rem;border:2px solid var(--b);background:#fff;border-radius:8px;font-weight:600;cursor:pointer;font-size:.85rem}
+.at button.active{border-color:var(--p);background:#E8F5E9;color:var(--pd)}
+.dc{background:#fff;border-radius:var(--r);padding:1.6rem;box-shadow:var(--s);border:1px solid var(--b);text-align:center;max-width:380px;margin:0 auto 1.2rem}
+.dc .bi{font-size:3rem;margin-bottom:.7rem}.dc h3{color:var(--pd);margin-bottom:.35rem}
+@media(max-width:900px){.mt{display:block}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--pd);flex-direction:column;padding:.9rem;gap:.45rem}.nav.open{display:flex}}
+</style>
+</head>
+<body>
+<header class="header"><div class="hi">
+<a class="logo" onclick="go('home')">🌾 Agri<span>Connect</span> NG</a>
+<button class="mt" id="mt">☰</button>
+<nav class="nav" id="nv">
+<a class="nl" data-p="home">Home</a><a class="nl" data-p="marketplace">Marketplace</a>
+<a class="nl" data-p="equipment">Equipment</a><a class="nl" data-p="prices">Prices</a>
+<a class="nl" data-p="advisory">Advisory</a><a class="nl" data-p="download">Download App</a>
+<a class="nl" data-p="how">How It Works</a><a class="nl" data-p="contact">Contact</a>
+<span id="aa"><a class="btn btn-p btn-sm" data-p="auth">Login / Register</a></span>
+<a class="btn btn-p btn-sm" data-p="sell">Sell Produce</a>
+</nav></div></header>
+
+<div id="p-auth" class="page">
+<section class="sec"><div class="st"><h2>Welcome to AgriConnect NG</h2><p>Create a free account or login to start.</p></div>
+<div class="form"><div class="at">
+<button type="button" id="tr" class="active" onclick="sw('register')">Create Account</button>
+<button type="button" id="tl" onclick="sw('login')">Login</button></div>
+<form id="rf" onsubmit="reg(event)">
+<div id="re" class="alert ae hidden"></div><div id="rs" class="alert as hidden"></div>
+<div class="fgp"><label>Full Name *</label><input id="rn" required placeholder="Your full name"></div>
+<div class="fgp"><label>Phone *</label><input type="tel" id="rp" required placeholder="0704 622 4178"></div>
+<div class="fgp"><label>Email *</label><input type="email" id="re2" required placeholder="you@email.com"></div>
+<div class="fgp"><label>I am a *</label><select id="rr" required><option value="">Select</option><option>Farmer</option><option>Buyer</option><option>Both</option></select></div>
+<div class="fgp"><label>Password *</label><input type="password" id="rpa" required minlength="4"></div>
+<div class="fgp"><label>Confirm Password *</label><input type="password" id="rpa2" required></div>
+<button class="btn btn-p btn-b btn-lg">Create Free Account</button></form>
+<form id="lf" class="hidden" onsubmit="login(event)">
+<div id="le" class="alert ae hidden"></div>
+<div class="fgp"><label>Phone or Email</label><input id="li" required></div>
+<div class="fgp"><label>Password</label><input type="password" id="lp" required></div>
+<button class="btn btn-p btn-b btn-lg">Login</button></form>
+<p class="tc mt2" style="font-size:.82rem;color:var(--m)">Help? <a href="https://wa.me/2347046224178" target="_blank">WhatsApp 0704 622 4178</a></p>
+</div></section></div>
+
+<div id="p-home" class="page">
+<section class="hero"><div><h1>Direct Marketplace for Nigerian Farmers</h1>
+<p>Sell produce directly. Rent equipment. Know market prices. Get farm advice.</p>
+<div class="hb"><a class="btn btn-p" onclick="go('marketplace')">Marketplace</a>
+<a class="btn btn-o" onclick="go('sell')">List Produce</a>
+<a class="btn btn-o" onclick="go('download')">Download App</a></div></div></section>
+<div style="max-width:880px;margin:0 auto;padding:0 1rem"><div class="stats"><div class="sg">
+<div><h3>12,400+</h3><p>Farmers</p></div><div><h3>₦2.1B+</h3><p>Transacted</p></div>
+<div><h3>38</h3><p>States</p></div><div><h3>1,850+</h3><p>Equipment</p></div>
+</div></div></div>
+<section class="sec"><div class="st"><h2>What You Can Do</h2></div>
+<div class="fg">
+<div class="fc" onclick="go('marketplace')"><div class="fi">🛒</div><h3>Marketplace</h3><p>Buy & sell produce directly.</p></div>
+<div class="fc" onclick="go('equipment')"><div class="fi">🚜</div><h3>Equipment</h3><p>Rent tractors, pumps near you.</p></div>
+<div class="fc" onclick="go('prices')"><div class="fi">📈</div><h3>Prices</h3><p>Mile 12, Bodija, Kano rates.</p></div>
+<div class="fc" onclick="go('advisory')"><div class="fi">🌦️</div><h3>Advisory</h3><p>Pest alerts & farm tips.</p></div>
+</div></section>
+<section class="sec"><div class="st"><h2>Fresh Listings</h2></div>
+<div class="pg" id="fp"></div>
+<div class="tc mt2"><a class="btn btn-g" onclick="go('marketplace')">Full Marketplace →</a></div></section>
+<section class="cta"><h2>Get the App</h2><p>Install on your phone for faster access.</p>
+<div class="hb"><a class="btn btn-p" onclick="go('download')">Download / Install</a>
+<a class="btn btn-o" onclick="go('auth')">Create Account</a></div></section>
+</div>
+
+<div id="p-marketplace" class="page"><section class="sec">
+<div class="st"><h2>Direct Produce Marketplace</h2></div>
+<div class="filters">
+<select id="fc"><option value="">All Crops</option><option>Cassava</option><option>Maize</option><option>Yam</option><option>Tomato</option><option>Rice</option><option>Pepper</option></select>
+<select id="fs"><option value="">All States</option><option>Lagos</option><option>Oyo</option><option>Kano</option><option>Kaduna</option><option>Benue</option><option>Niger</option><option>Plateau</option><option>Ogun</option></select>
+<input id="si" placeholder="Search..."><button class="btn btn-g btn-sm" onclick="filt()">Filter</button>
+<button class="btn btn-p btn-sm" onclick="go('sell')">+ List</button>
+</div><div class="pg" id="pg"></div></section></div>
+
+<div id="p-equipment" class="page"><section class="sec">
+<div class="st"><h2>Equipment Rental</h2></div>
+<div class="filters">
+<select id="et"><option value="">All</option><option>Tractor</option><option>Plough</option><option>Irrigation</option><option>Harvester</option><option>Planter</option></select>
+<select id="es"><option value="">All States</option><option>Lagos</option><option>Oyo</option><option>Kano</option><option>Kaduna</option><option>Benue</option><option>Niger</option></select>
+<button class="btn btn-g btn-sm" onclick="filtE()">Filter</button>
+</div><div class="pg" id="eg"></div></section></div>
+
+<div id="p-prices" class="page"><section class="sec">
+<div class="st"><h2>Market Prices</h2></div>
+<div class="alert ai">Farm-gate prices are usually 15–30% lower.</div>
+<div style="overflow-x:auto"><table class="pt">
+<thead><tr><th>Crop</th><th>Unit</th><th>Mile 12</th><th>Bodija</th><th>Kano</th><th></th></tr></thead>
+<tbody>
+<tr><td>Maize</td><td>100kg</td><td>₦48–52k</td><td>₦45–49k</td><td>₦42–46k</td><td><span class="badge bu">↑</span></td></tr>
+<tr><td>Cassava</td><td>Tonne</td><td>₦95–110k</td><td>₦85–100k</td><td>₦80–95k</td><td><span class="badge bs">→</span></td></tr>
+<tr><td>Yam</td><td>100kg</td><td>₦55–65k</td><td>₦50–58k</td><td>₦48–55k</td><td><span class="badge bu">↑</span></td></tr>
+<tr><td>Tomato</td><td>Basket</td><td>₦18–25k</td><td>₦15–22k</td><td>₦12–18k</td><td><span class="badge bd">↓</span></td></tr>
+<tr><td>Rice</td><td>100kg</td><td>₦65–72k</td><td>₦62–68k</td><td>₦58–65k</td><td><span class="badge bs">→</span></td></tr>
+</tbody></table></div></section></div>
+
+<div id="p-advisory" class="page"><section class="sec">
+<div class="st"><h2>Farm Advisory</h2></div>
+<div class="ag">
+<div class="ac w"><h3>⚠️ Fall Armyworm</h3><div class="d">Maize belts</div><p>Inspect every 3–4 days. Treat early.</p></div>
+<div class="ac"><h3>🌧️ Rainfall</h3><div class="d">Seasonal</div><p>South good for late crops. North watch dry spells.</p></div>
+<div class="ac"><h3>📦 Storage</h3><div class="d">Guide</div><p>Dry maize below 13%. Use hermetic bags.</p></div>
+<div class="ac"><h3>🌱 Cassava</h3><div class="d">Varieties</div><p>TMS 30572, TME 419 – higher yield.</p></div>
+</div>
+<div class="form mt2"><h3 class="tc" style="margin-bottom:.9rem">Free Alerts</h3>
+<form onsubmit="sub(event)">
+<div class="fgp"><label>State</label><select id="as" required><option value="">Select</option><option>Lagos</option><option>Oyo</option><option>Kano</option><option>Kaduna</option><option>Benue</option><option>FCT</option></select></div>
+<div class="fgp"><label>Crop</label><select id="ac2" required><option value="">Select</option><option>Maize</option><option>Cassava</option><option>Yam</option><option>Tomato</option></select></div>
+<div class="fgp"><label>Phone</label><input type="tel" id="aph" required placeholder="0704 622 4178"></div>
+<button class="btn btn-g btn-b">Subscribe</button></form>
+<p id="am" class="hidden tc mt2"></p></div></section></div>
+
+<div id="p-sell" class="page"><section class="sec">
+<div class="st"><h2>List Your Produce</h2></div>
+<div class="form"><div id="ss" class="alert as hidden">✅ Listing published!</div>
+<form id="sf" onsubmit="sell(event)">
+<div class="fgp"><label>Name / Farm *</label><input id="fn" required></div>
+<div class="fgp"><label>Phone *</label><input type="tel" id="ph" required placeholder="0704 622 4178"></div>
+<div class="fgp"><label>Crop *</label><select id="cr" required><option value="">Select</option><option>Cassava</option><option>Maize</option><option>Yam</option><option>Tomato</option><option>Rice</option><option>Pepper</option></select></div>
+<div class="fgp"><label>Quantity *</label><input id="qty" required placeholder="e.g. 5 tonnes"></div>
+<div class="fgp"><label>Price</label><input id="pr" placeholder="e.g. ₦45,000 / bag"></div>
+<div class="fgp"><label>State *</label><select id="st2" required><option value="">Select</option><option>Lagos</option><option>Oyo</option><option>Kano</option><option>Kaduna</option><option>Benue</option><option>Niger</option><option>Plateau</option><option>Ogun</option><option>FCT</option></select></div>
+<div class="fgp"><label>LGA / Town *</label><input id="lga" required></div>
+<button class="btn btn-p btn-b">Publish Listing</button></form></div></section></div>
+
+<div id="p-download" class="page"><section class="sec">
+<div class="st"><h2>Download AgriConnect App</h2><p>Use on your phone for faster access.</p></div>
+<div class="dc"><div class="bi">📱</div><h3>Android APK</h3>
+<p style="color:var(--m);margin-bottom:.9rem;font-size:.9rem">Download and install on Android.</p>
+<button class="btn btn-p btn-lg btn-b" onclick="dlAPK()">Download APK for Android</button>
+<p style="font-size:.76rem;color:var(--m);margin-top:.6rem">Allow install from unknown sources if asked.</p></div>
+<div class="dc"><div class="bi">⬇️</div><h3>Install as App</h3>
+<p style="color:var(--m);margin-bottom:.9rem;font-size:.9rem">Add to home screen – works like an app.</p>
+<button class="btn btn-g btn-lg btn-b" onclick="inst()">Install on this Phone</button>
+<p id="is" style="font-size:.8rem;color:var(--m);margin-top:.6rem"></p></div>
+<div class="dc"><div class="bi">💬</div><h3>Need the APK?</h3>
+<p style="color:var(--m);margin-bottom:.9rem">We will send the download link.</p>
+<a href="https://wa.me/2347046224178?text=Please%20send%20AgriConnect%20APK" target="_blank" class="btn btn-d btn-b">WhatsApp 0704 622 4178</a>
+<p class="mt2"><a href="mailto:obinzforex@gmail.com">obinzforex@gmail.com</a></p></div>
+</section></div>
+
+<div id="p-how" class="page"><section class="sec">
+<div class="st"><h2>How It Works</h2></div>
+<div class="steps">
+<div><div class="sn">1</div><h3>Create Account</h3><p>Register free with name, phone, email.</p></div>
+<div><div class="sn">2</div><h3>List or Search</h3><p>Post produce or filter by crop/state.</p></div>
+<div><div class="sn">3</div><h3>Connect</h3><p>WhatsApp or call. Agree terms.</p></div>
+<div><div class="sn">4</div><h3>Transact</h3><p>Arrange delivery.</p></div>
+</div></section></div>
+
+<div id="p-contact" class="page"><section class="sec">
+<div class="st"><h2>Contact</h2></div>
+<div class="cg">
+<div class="cc"><div style="font-size:1.7rem">📞</div><h3>Phone / WhatsApp</h3><p><a href="tel:07046224178">0704 622 4178</a></p>
+<a href="https://wa.me/2347046224178" target="_blank" class="btn btn-g btn-sm" style="margin-top:.35rem">WhatsApp</a></div>
+<div class="cc"><div style="font-size:1.7rem">✉️</div><h3>Email</h3><p><a href="mailto:obinzforex@gmail.com">obinzforex@gmail.com</a></p></div>
+<div class="cc"><div style="font-size:1.7rem">📱</div><h3>App</h3><a class="btn btn-p btn-sm" onclick="go('download')">Download</a></div>
+</div>
+<div class="form mt2"><h3 class="tc" style="margin-bottom:.9rem">Message Us</h3>
+<form onsubmit="msg(event)">
+<div class="fgp"><label>Name</label><input id="cn" required></div>
+<div class="fgp"><label>Phone/Email</label><input id="cc2" required></div>
+<div class="fgp"><label>Message</label><textarea id="cm" required></textarea></div>
+<button class="btn btn-g btn-b">Send</button></form>
+<p id="cm2" class="hidden tc mt2"></p></div></section></div>
+
+<footer class="footer"><div class="fi2">
+<div><h4>AgriConnect NG</h4><p style="font-size:.82rem;opacity:.8">Direct marketplace for Nigerian farmers.</p></div>
+<div><h4>Platform</h4><ul>
+<li><a onclick="go('marketplace')">Marketplace</a></li><li><a onclick="go('download')">Download App</a></li>
+<li><a onclick="go('sell')">Sell Produce</a></li></ul></div>
+<div><h4>Account</h4><ul><li><a onclick="go('auth')">Create Account</a></li><li><a onclick="go('how')">How It Works</a></li></ul></div>
+<div><h4>Contact</h4><ul>
+<li><a href="tel:07046224178">0704 622 4178</a></li>
+<li><a href="https://wa.me/2347046224178" target="_blank">WhatsApp</a></li>
+<li><a href="mailto:obinzforex@gmail.com">obinzforex@gmail.com</a></li></ul></div>
+</div>
+<div class="fb">© 2026 AgriConnect NG • 0704 622 4178 • obinzforex@gmail.com</div></footer>
+
+<script>
+const P=[{id:1,crop:"Cassava",quantity:"8 tonnes",price:"₦92,000/t",farmer:"Adebayo Farms",location:"Iseyin, Oyo",state:"Oyo",emoji:"🥔",phone:"08031234567"},{id:2,crop:"Maize",quantity:"45 bags",price:"₦46,000/bag",farmer:"Musa Ibrahim",location:"Zaria, Kaduna",state:"Kaduna",emoji:"🌽",phone:"08034567890"},{id:3,crop:"Tomato",quantity:"120 baskets",price:"₦16,500/basket",farmer:"Fatima Veg",location:"Kura, Kano",state:"Kano",emoji:"🍅",phone:"08035678901"},{id:4,crop:"Yam",quantity:"3 tonnes",price:"₦58,000/100kg",farmer:"Okoro Farms",location:"Gboko, Benue",state:"Benue",emoji:"🍠",phone:"08036789012"},{id:5,crop:"Rice",quantity:"60 bags",price:"₦62,000/bag",farmer:"Suleiman Agro",location:"Bida, Niger",state:"Niger",emoji:"🍚",phone:"08037890123"},{id:6,crop:"Pepper",quantity:"40 bags",price:"Negotiable",farmer:"Chioma",location:"Nsukka, Enugu",state:"Enugu",emoji:"🌶️",phone:"08038901234"},{id:7,crop:"Maize",quantity:"30 bags",price:"₦47,500/bag",farmer:"Ojo Farm",location:"Ibadan, Oyo",state:"Oyo",emoji:"🌽",phone:"08030123456"},{id:8,crop:"Cassava",quantity:"12 tonnes",price:"₦88,000/t",farmer:"Blessing Agro",location:"Abeokuta, Ogun",state:"Ogun",emoji:"🥔",phone:"08031234560"},{id:9,crop:"Tomato",quantity:"80 baskets",price:"₦19,000/basket",farmer:"Green Valley",location:"Jos, Plateau",state:"Plateau",emoji:"🍅",phone:"08032345670"},{id:10,crop:"Yam",quantity:"5 tonnes",price:"₦55,000/100kg",farmer:"Benue Roots",location:"Otukpo, Benue",state:"Benue",emoji:"🍠",phone:"08033456780"}];
+const E=[{type:"Tractor",name:"Massey Ferguson 375",price:"₦85,000/day",location:"Ibadan, Oyo",state:"Oyo",owner:"AgroRent",emoji:"🚜",phone:"08031234567"},{type:"Tractor",name:"New Holland 90HP",price:"₦95,000/day",location:"Kaduna",state:"Kaduna",owner:"Northern Mech",emoji:"🚜",phone:"08034567890"},{type:"Irrigation",name:"Solar Pump 3HP",price:"₦25,000/day",location:"Kano",state:"Kano",owner:"SunPump",emoji:"💧",phone:"08035678901"},{type:"Plough",name:"Disc Plough",price:"₦18,000/day",location:"Makurdi, Benue",state:"Benue",owner:"Benue Tools",emoji:"🔧",phone:"08036789012"},{type:"Harvester",name:"Rice Reaper",price:"₦45,000/day",location:"Bida, Niger",state:"Niger",owner:"Niger Valley",emoji:"🌾",phone:"08037890123"},{type:"Planter",name:"Maize Planter",price:"₦30,000/day",location:"Zaria, Kaduna",state:"Kaduna",owner:"Precision",emoji:"🌱",phone:"08038901234"}];
+function gu(){try{return JSON.parse(localStorage.getItem('acu')||'[]')}catch(e){return[]}}
+function su(u){localStorage.setItem('acu',JSON.stringify(u))}
+function cu(){try{return JSON.parse(localStorage.getItem('ac')||'null')}catch(e){return null}}
+function sc(u){if(u)localStorage.setItem('ac',JSON.stringify(u));else localStorage.removeItem('ac');ui()}
+function ui(){const u=cu(),a=document.getElementById('aa');
+if(u)a.innerHTML='<span class="ub">👤 '+u.name.split(' ')[0]+'</span> <a class="btn btn-sm btn-o" style="border-color:rgba(255,255,255,.5);color:#fff" onclick="logout()">Logout</a>';
+else a.innerHTML='<a class="btn btn-p btn-sm" onclick="go(\'auth\')">Login / Register</a>'}
+function sw(m){document.getElementById('tl').classList.toggle('active',m==='login');document.getElementById('tr').classList.toggle('active',m==='register');
+document.getElementById('lf').classList.toggle('hidden',m!=='login');document.getElementById('rf').classList.toggle('hidden',m!=='register');
+['le','re','rs'].forEach(i=>document.getElementById(i).classList.add('hidden'))}
+function reg(e){e.preventDefault();const n=document.getElementById('rn').value.trim(),p=document.getElementById('rp').value.trim(),em=document.getElementById('re2').value.trim().toLowerCase(),r=document.getElementById('rr').value,pa=document.getElementById('rpa').value,pa2=document.getElementById('rpa2').value;
+const er=document.getElementById('re'),ok=document.getElementById('rs');er.classList.add('hidden');ok.classList.add('hidden');
+if(pa!==pa2){er.textContent='Passwords do not match';er.classList.remove('hidden');return}
+if(pa.length<4){er.textContent='Password too short';er.classList.remove('hidden');return}
+let us=gu();if(us.find(x=>x.phone===p||x.email===em)){er.textContent='Already registered. Please login.';er.classList.remove('hidden');return}
+us.push({name:n,phone:p,email:em,role:r,pass:pa});su(us);sc({name:n,phone:p,email:em,role:r});
+ok.textContent='✅ Account created! You are logged in.';ok.classList.remove('hidden');setTimeout(()=>go('home'),900)}
+function login(e){e.preventDefault();const id=document.getElementById('li').value.trim().toLowerCase(),pa=document.getElementById('lp').value;
+const er=document.getElementById('le');er.classList.add('hidden');
+const u=gu().find(x=>(x.phone===id||x.email===id)&&x.pass===pa);
+if(!u){er.textContent='Invalid details';er.classList.remove('hidden');return}
+sc({name:u.name,phone:u.phone,email:u.email,role:u.role});go('home')}
+function logout(){sc(null);go('auth')}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.nl').forEach(a=>a.classList.remove('active'));
+const pg=document.getElementById('p-'+id);if(pg)pg.classList.add('active');
+document.querySelectorAll('.nl').forEach(a=>{if(a.dataset.p===id)a.classList.add('active')});
+document.getElementById('nv').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
+if(id==='home')rp(P.slice(0,6),'fp');if(id==='marketplace')rp(allP(),'pg');if(id==='equipment')re(E);if(id==='auth')sw('register');ui()}
+document.getElementById('mt').onclick=()=>document.getElementById('nv').classList.toggle('open');
+document.querySelectorAll('[data-p]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();go(el.dataset.p)}));
+function allP(){let x=[];try{x=JSON.parse(localStorage.getItem('acl')||'[]')}catch(e){}return[...x,...P]}
+function rp(list,id){const c=document.getElementById(id);if(!c)return;
+if(!list.length){c.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:2rem;color:#555">No produce found.</p>';return}
+c.innerHTML=list.map(p=>`<div class="pc"><div class="pi">${p.emoji||'🌾'}</div><div class="pb"><h3>${p.crop}</h3><div class="pm">${p.farmer} • ${p.location}</div><div class="pp">${p.price}</div><p style="font-size:.82rem;color:#555;margin-bottom:.55rem">Qty: ${p.quantity}</p><div style="display:flex;gap:.3rem"><a class="btn btn-g btn-sm" href="https://wa.me/234${(p.phone||'07046224178').replace(/^0/,'')}" target="_blank">WhatsApp</a><button class="btn btn-d btn-sm" onclick="alert('Seller: ${p.farmer}\\nPhone: ${p.phone||'07046224178'}')">Call</button></div></div></div>`).join('')}
+function filt(){const c=document.getElementById('fc').value,s=document.getElementById('fs').value,q=(document.getElementById('si').value||'').toLowerCase();
+rp(allP().filter(p=>(!c||p.crop===c)&&(!s||p.state===s)&&(!q||p.location.toLowerCase().includes(q)||p.farmer.toLowerCase().includes(q)||p.crop.toLowerCase().includes(q))),'pg')}
+function re(list){const c=document.getElementById('eg');if(!c)return;
+c.innerHTML=list.map(e=>`<div class="pc"><div class="pi">${e.emoji}</div><div class="pb"><h3>${e.name}</h3><div class="pm">${e.type} • ${e.location}</div><div class="pp">${e.price}</div><p style="font-size:.82rem;color:#555;margin-bottom:.55rem">${e.owner}</p><a class="btn btn-g btn-sm" href="https://wa.me/234${(e.phone||'07046224178').replace(/^0/,'')}" target="_blank">WhatsApp</a></div></div>`).join('')}
+function filtE(){const t=document.getElementById('et').value,s=document.getElementById('es').value;re(E.filter(e=>(!t||e.type===t)&&(!s||e.state===s)))}
+function sell(e){e.preventDefault();const l={id:Date.now(),crop:document.getElementById('cr').value,quantity:document.getElementById('qty').value,price:document.getElementById('pr').value||'Negotiable',farmer:document.getElementById('fn').value,location:document.getElementById('lga').value+', '+document.getElementById('st2').value,state:document.getElementById('st2').value,phone:document.getElementById('ph').value,emoji:'🌾'};
+let x=[];try{x=JSON.parse(localStorage.getItem('acl')||'[]')}catch(e){}x.unshift(l);localStorage.setItem('acl',JSON.stringify(x));
+document.getElementById('sf').classList.add('hidden');document.getElementById('ss').classList.remove('hidden')}
+function sub(e){e.preventDefault();const m=document.getElementById('am');m.classList.remove('hidden');m.innerHTML='<div class="alert as">✅ Subscribed!</div>';e.target.reset()}
+function msg(e){e.preventDefault();const m=document.getElementById('cm2');m.classList.remove('hidden');m.innerHTML='<div class="alert as">✅ Received. Reach us on <a href="https://wa.me/2347046224178">0704 622 4178</a> or <a href="mailto:obinzforex@gmail.com">obinzforex@gmail.com</a>.</div>';e.target.reset()}
+let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+function inst(){const s=document.getElementById('is');if(dp){dp.prompt();dp.userChoice.then(c=>{s.textContent=c.outcome==='accepted'?'✅ Installed!':'Install later from browser menu.';dp=null})}
+else s.innerHTML='Android Chrome: menu ⋮ → <b>Install app</b> or <b>Add to Home screen</b>.'}
+function dlAPK(){alert('Get the Android APK:\\n\\nWhatsApp: 0704 622 4178\\nEmail: obinzforex@gmail.com\\n\\nWe will send the APK link.\\n\\nOr use \"Install on this Phone\" now.');window.open('https://wa.me/2347046224178?text=Please%20send%20AgriConnect%20APK','_blank')}
+document.addEventListener('DOMContentLoaded',()=>{ui();if(cu()){go('home');rp(P.slice(0,6),'fp')}else go('auth')});
+</script>
+</body>
+</html>
